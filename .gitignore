@@ -1,0 +1,15 @@
+prompt.md
+/.objectos/
+/work/
+
+# Eclipse IDE
+/eclipse-bin/
+/.settings/
+/.classpath
+/.project
+
+# TestNG
+test-output/
+
+# JS related
+/node_modules/
