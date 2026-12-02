@@ -82,7 +82,6 @@ TEST_RUNTIME_DEPS += $(OPENTEST4J)
 ## test modules
 TEST_ADD_MODULES := org.testng
 TEST_ADD_MODULES += org.slf4j
-TEST_ADD_MODULES += com.google.gson
 TEST_ADD_MODULES += jdk.unsupported
 TEST_ADD_MODULES += org.opentest4j
 
