@@ -33,7 +33,6 @@ REMOTE_REPOS := https://repo.maven.apache.org/maven2
 ## Dependencies
 SLF4J_NOP := org.slf4j/slf4j-nop/2.0.17
 TESTNG := org.testng/testng/7.11.0
-OPENTEST4J := org.opentest4j/opentest4j/1.3.0
 
 # Delete the default suffixes
 .SUFFIXES:
@@ -77,13 +76,10 @@ TEST_MAIN := objectos.html.RunTests
 
 ## test runtime dependencies
 TEST_RUNTIME_DEPS := $(SLF4J_NOP)
-TEST_RUNTIME_DEPS += $(OPENTEST4J)
 
 ## test modules
 TEST_ADD_MODULES := org.testng
 TEST_ADD_MODULES += org.slf4j
-TEST_ADD_MODULES += jdk.unsupported
-TEST_ADD_MODULES += org.opentest4j
 
 ## test --add-exports
 TEST_ADD_EXPORTS := objectos.html/objectox.html=org.testng
