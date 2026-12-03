@@ -33,14 +33,10 @@ public final class Id
     super(AttributeName.ID, value);
   }
 
-  /**
-   * Creates a new {@code Id} instance with the specified value.
-   *
-   * @param value
-   *        the value of this HTML {@code id} attribute.
-   *
-   * @return a newly constructed {@code Id} instance
-   */
+  /// Creates a new `Id` instance with the specified value.
+  ///
+  /// @param value the value of this HTML `id` attribute.
+  /// @return a newly constructed `Id` instance
   public static Id of(String value) {
     Objects.requireNonNull(value, "value == null");
 

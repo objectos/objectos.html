@@ -33,16 +33,12 @@ public final class ClassName
     super(AttributeName.CLASS, value);
   }
 
-  /**
-   * Creates a new {@code ClassName} instance whose value is the result of
-   * joining the value of each of the specified {@code ClassName} instances
-   * around the space character.
-   *
-   * @param values
-   *        the {@code ClassName} instances to be joined into a single value
-   *
-   * @return a newly constructed {@code ClassName} instance
-   */
+  /// Creates a new `ClassName` instance whose value is the result of
+  /// joining the value of each of the specified `ClassName` instances
+  /// around the space character.
+  ///
+  /// @param values the `ClassName` instances to be joined into a single value
+  /// @return a newly constructed `ClassName` instance
   public static ClassName of(ClassName... values) {
     StringBuilder sb;
     sb = new StringBuilder();
@@ -67,14 +63,10 @@ public final class ClassName
     return new ClassName(value);
   }
 
-  /**
-   * Creates a new {@code ClassName} instance with the specified value.
-   *
-   * @param value
-   *        the value of this HTML {@code class} attribute
-   *
-   * @return a newly constructed {@code ClassName} instance
-   */
+  /// Creates a new `ClassName` instance with the specified value.
+  ///
+  /// @param value the value of this HTML `class` attribute
+  /// @return a newly constructed `ClassName` instance
   public static ClassName of(String value) {
     final String v;
     v = Objects.requireNonNull(value, "value == null");
@@ -82,38 +74,30 @@ public final class ClassName
     return new ClassName(v);
   }
 
-  /**
-   * Creates a new {@code ClassName} instance by processing the specified
-   * value.
-   *
-   * <p>
-   * This method is designed to work with Java text blocks. It first removes
-   * any leading and trailing whitespace. Additionally, any sequence of
-   * consecutive whitespace characters is replaced by a single space
-   * character.
-   *
-   * <p>
-   * For example, creating an instance like the following:
-   *
-   * <pre>{@code
-   * Html.ClassName.ofText("""
-   *     first \tsecond
-   *       third\r
-   *
-   *     fourth
-   *     """);
-   * }</pre>
-   *
-   * <p>
-   * Produces the same result as creating an instance with the
-   * {@code "first second third fourth"} string literal.
-   *
-   * @param value
-   *        the text block containing class names, possibly spread across
-   *        multiple lines
-   *
-   * @return a newly constructed {@code ClassName} instance
-   */
+  /// Creates a new `ClassName` instance by processing the specified
+  /// value.
+  ///
+  /// This method is designed to work with Java text blocks. It first removes
+  /// any leading and trailing whitespace. Additionally, any sequence of
+  /// consecutive whitespace characters is replaced by a single space
+  /// character.
+  ///
+  /// For example, creating an instance like the following:
+  ///
+  /// ```java
+  /// Html.ClassName.ofText("""
+  ///     first \tsecond
+  ///       third\r
+  ///
+  ///     fourth
+  ///     """);
+  /// ```
+  ///
+  /// Produces the same result as creating an instance with the
+  /// `"first second third fourth"` string literal.
+  ///
+  /// @param value the text block containing class names, possibly spread across multiple lines
+  /// @return a newly constructed `ClassName` instance
   public static ClassName ofText(String value) {
     Objects.requireNonNull(value, "value == null");
 

@@ -1,7 +1,5 @@
 # Objectos HTML
 
-[![APIdia](https://apidia.net/mvn/br.com.objectos/objectos.html/badge.svg)](https://apidia.net/mvn/br.com.objectos/objectos.html)
-
 Objectos HTML allows you to declare and generate HTML using only Java.
 
 ## License
