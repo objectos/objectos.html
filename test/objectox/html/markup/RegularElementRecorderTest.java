@@ -18,7 +18,7 @@ package objectox.html.markup;
 import static org.testng.Assert.assertEquals;
 
 import java.util.function.Consumer;
-import objectos.html.Id;
+import objectos.html.ClassName;
 import objectos.html.markup.RegularElementValue;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
@@ -102,13 +102,13 @@ public class RegularElementRecorderTest {
           opts.addInt24(HtmlSink.MAX_INT24);
         },
 
-        ElementName.DIV, v(Id.of("foo")),
+        ElementName.DIV, v(ClassName.of("foo")),
         6,
 
         opts -> {
           opts.addInt24(HtmlSink.MAX_INT24);
           opts.addByte(HtmlBytes.xATTRIBUTE88);
-          opts.addInt8(AttributeName.ID.index());
+          opts.addInt8(AttributeName.CLASS.index());
           opts.addInt8(opts.addObject("foo"));
           opts.addByte(HtmlBytes.ELEMSTR8);
           opts.addInt8(ElementName.DIV.index());

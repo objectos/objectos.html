@@ -17,7 +17,6 @@ package objectox.html.markup;
 
 import objectos.html.ClassName;
 import objectos.html.Component;
-import objectos.html.Id;
 import objectos.html.markup.BooleanAttribute;
 import objectos.html.markup.ElementMarkup;
 import objectos.html.markup.NoOpMarkup;
@@ -76,8 +75,6 @@ final class ElementAttributesRecorder {
       case ElementMarkup _ -> 0;
 
       case FragmentPointer(int v) -> fragmentAttributeRecorder.record(elementName, size, v);
-
-      case Id _ -> throw new ObjectAttributeDetected();
 
       case NoOpMarkup _ -> 0;
 

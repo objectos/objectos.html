@@ -16,7 +16,6 @@
 package objectos.html.markup;
 
 import objectos.html.ClassName;
-import objectos.html.Id;
 import objectox.html.markup.ElementValue;
 
 /// Represents an object allowed as an argument to an HTML void element
@@ -29,5 +28,4 @@ public sealed interface VoidElementValue
     BooleanAttribute,
     ClassName,
     FragmentMarkup,
-    Id,
     NoOpMarkup {}

@@ -87,7 +87,7 @@ public class MarkupTest {
 
             markup(m -> {
               m.div(
-                  Id.of("foo")
+                  m.id("foo")
               );
             }),
 
@@ -107,7 +107,7 @@ public class MarkupTest {
 
             markup(m -> {
               m.input(
-                  Id.of("foo")
+                  m.id("foo")
               );
             }),
 

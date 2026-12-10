@@ -17,7 +17,7 @@ package objectox.html.markup;
 
 import static org.testng.Assert.assertEquals;
 
-import objectos.html.Id;
+import objectos.html.ClassName;
 import objectos.html.ScriptAction;
 import objectox.html.TestScriptAction;
 import objectox.html.attr.AttributeName;
@@ -226,8 +226,8 @@ public class AttributeRecorderTest {
     final AttributeRecorder subject;
     subject = new AttributeRecorder(sink);
 
-    final Id value;
-    value = Id.of("foo");
+    final ClassName value;
+    value = ClassName.of("foo");
 
     final AttributePointer res;
     res = subject.record(value);
@@ -239,7 +239,7 @@ public class AttributeRecorderTest {
 
         HtmlSinkY.create(opts -> {
           opts.addByte(HtmlBytes.ATTRIBUTE88);
-          opts.addInt8(AttributeName.ID.index());
+          opts.addInt8(AttributeName.CLASS.index());
           opts.addInt8(opts.addObject("foo"));
         })
     );
@@ -247,8 +247,8 @@ public class AttributeRecorderTest {
 
   @Test(description = "Attribute object value should be recorded raw")
   public void object02() {
-    final Id value;
-    value = Id.of("A&B");
+    final ClassName value;
+    value = ClassName.of("A&B");
 
     final HtmlSink sink;
     sink = record(value);
@@ -258,7 +258,7 @@ public class AttributeRecorderTest {
 
         HtmlSinkY.create(opts -> {
           opts.addByte(HtmlBytes.ATTRIBUTE88);
-          opts.addInt8(AttributeName.ID.index());
+          opts.addInt8(AttributeName.CLASS.index());
           opts.addInt8(opts.addObject("A&B"));
         })
     );

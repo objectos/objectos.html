@@ -18,7 +18,6 @@ package objectox.html.markup;
 import static org.testng.Assert.assertEquals;
 
 import objectos.html.ClassName;
-import objectos.html.Id;
 import objectos.html.Markup;
 import objectos.html.markup.BooleanAttribute;
 import objectox.html.attr.AttributeName;
@@ -61,44 +60,6 @@ public class ElementPreRecorderTest {
           opts.addByte(HtmlBytes.ATTRIBUTE88);
           opts.addInt8(AttributeName.CLASS.index());
           opts.addInt8(opts.addObject("block"));
-        })
-    );
-  }
-
-  @Test(description = "AttributeRecorder delegation")
-  public void attribute02() {
-    final HtmlSink sink;
-    sink = new HtmlSink();
-
-    final AttributeRecorder attributeRecorder;
-    attributeRecorder = new AttributeRecorder(sink);
-
-    final BooleanAttributeRecorder booleanAttributeRecorder;
-    booleanAttributeRecorder = new BooleanAttributeRecorder(sink);
-
-    final FragmentRecorder fragmentRecorder;
-    fragmentRecorder = new FragmentRecorder(sink);
-
-    final ElementPreRecorder subject;
-    subject = new ElementPreRecorder(attributeRecorder, booleanAttributeRecorder, fragmentRecorder);
-
-    final Id attr;
-    attr = Id.of("foo");
-
-    final ElementValue[] values;
-    values = new ElementValue[] {attr};
-
-    subject.record(values);
-
-    assertEquals(values[0], new AttributePointer(0));
-
-    assertEquals(
-        sink,
-
-        HtmlSinkY.create(opts -> {
-          opts.addByte(HtmlBytes.ATTRIBUTE88);
-          opts.addInt8(AttributeName.ID.index());
-          opts.addInt8(opts.addObject("foo"));
         })
     );
   }

@@ -183,7 +183,7 @@ public class TemplateTest {
             new Template() {
               @Override
               protected final void render() {
-                div(Id.of("foo"));
+                div(id("foo"));
               }
             },
 
@@ -203,7 +203,7 @@ public class TemplateTest {
             new Template() {
               @Override
               protected final void render() {
-                input(Id.of("foo"));
+                input(id("foo"));
               }
             },
 
@@ -615,14 +615,14 @@ public class TemplateTest {
             """,
 
             new Template() {
-              final Id FOO = Id.of("foo");
-              final Id BAR = Id.of("bar");
+              final String FOO = "foo";
+              final String BAR = "bar";
 
               @Override
               protected final void render() {
                 html(
-                    FOO,
-                    body(BAR)
+                    id(FOO),
+                    body(id(BAR))
                 );
               }
             },
@@ -1336,13 +1336,13 @@ public class TemplateTest {
             """,
 
             new Template() {
-              final Id FOO = Id.of("foo");
+              final String FOO = "foo";
 
               @Override
               protected final void render() {
                 html(
                     lang("en"),
-                    FOO,
+                    id(FOO),
                     className("bar")
                 );
               }

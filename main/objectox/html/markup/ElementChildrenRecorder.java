@@ -17,7 +17,6 @@ package objectox.html.markup;
 
 import objectos.html.ClassName;
 import objectos.html.Component;
-import objectos.html.Id;
 import objectos.html.markup.BooleanAttribute;
 import objectos.html.markup.NoOpMarkup;
 import objectox.html.IntSize;
@@ -61,8 +60,6 @@ final class ElementChildrenRecorder {
       case ElementPointer(int v) -> valueRecorder.record(size, v);
 
       case FragmentPointer(int v) -> fragmentChildRecorder.record(size, v);
-
-      case Id _ -> 0;
 
       case NoOpMarkup _ -> 0;
 

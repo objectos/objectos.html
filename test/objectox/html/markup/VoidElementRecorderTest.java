@@ -18,7 +18,7 @@ package objectox.html.markup;
 import static org.testng.Assert.assertEquals;
 
 import java.util.function.Consumer;
-import objectos.html.Id;
+import objectos.html.ClassName;
 import objectos.html.ScriptAction;
 import objectos.html.markup.VoidElementValue;
 import objectox.html.TestScriptAction;
@@ -66,13 +66,13 @@ public class VoidElementRecorderTest {
           opts.addInt24(HtmlSink.MAX_INT24);
         },
 
-        ElementName.INPUT, v(Id.of("foo")),
+        ElementName.INPUT, v(ClassName.of("foo")),
         6,
 
         opts -> {
           opts.addInt24(HtmlSink.MAX_INT24);
           opts.addByte(HtmlBytes.xATTRIBUTE88);
-          opts.addInt8(AttributeName.ID.index());
+          opts.addInt8(AttributeName.CLASS.index());
           opts.addInt8(opts.addObject("foo"));
           opts.addByte(HtmlBytes.ELEMVOID8);
           opts.addInt8(ElementName.INPUT.index());

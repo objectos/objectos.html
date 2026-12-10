@@ -20,7 +20,6 @@ import static org.testng.Assert.assertEquals;
 import java.util.function.Consumer;
 import objectos.html.ClassName;
 import objectos.html.Component;
-import objectos.html.Id;
 import objectos.html.Markup;
 import objectox.html.IntSize;
 import objectox.html.elem.ElementName;
@@ -39,7 +38,6 @@ public class ElementChildrenRecorderTest {
         {Markup.checked},
         {ClassName.of("block")},
         {component},
-        {Id.of("foo")},
         {NoOpMarkupPojo.INSTANCE}
     };
   }

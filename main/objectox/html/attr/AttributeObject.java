@@ -16,12 +16,10 @@
 package objectox.html.attr;
 
 import objectos.html.ClassName;
-import objectos.html.Id;
 
 public sealed abstract class AttributeObject
     permits
-    ClassName,
-    Id {
+    ClassName {
 
   public final AttributeName attributeName;
 

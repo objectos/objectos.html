@@ -17,7 +17,6 @@ package objectos.html.markup;
 
 import objectos.html.ClassName;
 import objectos.html.Component;
-import objectos.html.Id;
 import objectox.html.markup.ElementValue;
 
 /// Represents an object allowed as an argument to an HTML non-void element
@@ -32,7 +31,6 @@ public sealed interface RegularElementValue
     Component,
     ElementMarkup,
     FragmentMarkup,
-    Id,
     NoOpMarkup,
     RawMarkup,
     TestableMarkup,

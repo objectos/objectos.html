@@ -17,7 +17,6 @@ package objectox.html.markup;
 
 import objectos.html.ClassName;
 import objectos.html.Component;
-import objectos.html.Id;
 import objectos.html.markup.BooleanAttribute;
 
 final class ElementPreRecorder {
@@ -59,8 +58,6 @@ final class ElementPreRecorder {
       case ClassName attr -> attributeRecorder.record(attr);
 
       case Component c -> fragmentRecorder.record(c);
-
-      case Id attr -> attributeRecorder.record(attr);
 
       default -> null;
     };

@@ -19,7 +19,6 @@ import static org.testng.Assert.assertEquals;
 
 import objectos.html.ClassName;
 import objectos.html.HtmlY;
-import objectos.html.Id;
 import objectos.html.Markup;
 import objectos.html.ScriptAction;
 import objectox.html.attr.AttributeName;
@@ -377,7 +376,7 @@ public class MarkupImplTest {
     subject = MarkupImpl.create();
 
     subject.div(
-        Id.of("foo")
+        subject.id("foo")
     );
 
     assertEquals(
@@ -408,7 +407,7 @@ public class MarkupImplTest {
     subject = MarkupImpl.create();
 
     subject.input(
-        Id.of("foo")
+        subject.id("foo")
     );
 
     assertEquals(

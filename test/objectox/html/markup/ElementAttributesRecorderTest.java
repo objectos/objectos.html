@@ -18,7 +18,6 @@ package objectox.html.markup;
 import static org.testng.Assert.assertEquals;
 
 import objectos.html.ClassName;
-import objectos.html.Id;
 import objectos.html.Markup;
 import objectos.html.markup.BooleanAttribute;
 import objectox.html.IntSize;
@@ -88,29 +87,6 @@ public class ElementAttributesRecorderTest {
 
     final ClassName attribute;
     attribute = ClassName.of("block");
-
-    subject.record(elementName, size, attribute);
-  }
-
-  @Test(
-      description = "Object attribute detected",
-      expectedExceptions = ObjectAttributeDetected.class
-  )
-  public void attribute03() {
-    final HtmlSink sink;
-    sink = HtmlSinkY.create(_ -> {});
-
-    final ElementAttributesRecorder subject;
-    subject = create(sink);
-
-    final ElementName elementName;
-    elementName = ElementName.DIV;
-
-    final IntSize size;
-    size = IntSize.BIT8;
-
-    final Id attribute;
-    attribute = Id.of("foo");
 
     subject.record(elementName, size, attribute);
   }
