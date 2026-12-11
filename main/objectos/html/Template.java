@@ -1707,30 +1707,12 @@ public abstract class Template implements Component {
     return markup().onclick(value);
   }
 
-  /// Encodes the `onclick` attribute with the specified action.
-  ///
-  /// @param value the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  protected final AttributeMarkup onclick(ScriptAction value) {
-    return markup().onclick(value);
-  }
-
   /// Encodes the `onload` attribute with the specified value.
   ///
   /// @param value the attribute value
   ///
   /// @return an object representing the encoded attribute
   protected final AttributeMarkup onload(String value) {
-    return markup().onload(value);
-  }
-
-  /// Encodes the `onload` attribute with the specified action.
-  ///
-  /// @param value the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  protected final AttributeMarkup onload(ScriptAction value) {
     return markup().onload(value);
   }
 
@@ -1743,30 +1725,12 @@ public abstract class Template implements Component {
     return markup().onpopstate(value);
   }
 
-  /// Encodes the `onpopstate` attribute with the specified action.
-  ///
-  /// @param value the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  protected final AttributeMarkup onpopstate(ScriptAction value) {
-    return markup().onpopstate(value);
-  }
-
   /// Encodes the `onsubmit` attribute with the specified value.
   ///
   /// @param value the attribute value
   ///
   /// @return an object representing the encoded attribute
   protected final AttributeMarkup onsubmit(String value) {
-    return markup().onsubmit(value);
-  }
-
-  /// Encodes the `onsubmit` attribute with the specified action.
-  ///
-  /// @param value the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  protected final AttributeMarkup onsubmit(ScriptAction value) {
     return markup().onsubmit(value);
   }
 

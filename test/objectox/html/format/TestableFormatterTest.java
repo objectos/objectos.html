@@ -17,10 +17,8 @@ package objectox.html.format;
 
 import static org.testng.Assert.assertEquals;
 
-import objectos.html.ScriptAction;
 import objectos.html.stream.EndStartTagKind;
 import objectos.html.stream.Event;
-import objectox.html.TestScriptAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.stream.BeginStartTagEvent;
@@ -31,7 +29,6 @@ import objectox.html.stream.EmitBooleanAttributeEvent;
 import objectox.html.stream.EmitDoctypeEvent;
 import objectox.html.stream.EmitEndTagEvent;
 import objectox.html.stream.EmitRawEvent;
-import objectox.html.stream.EmitScriptActionAttributeEvent;
 import objectox.html.stream.EmitTestableCellEvent;
 import objectox.html.stream.EmitTestableHeadingEvent;
 import objectox.html.stream.EmitTestableListItemEvent;
@@ -46,9 +43,6 @@ public class TestableFormatterTest {
 
   @DataProvider
   public Object[][] testCase01Provider() {
-    final ScriptAction action;
-    action = TestScriptAction.noop();
-
     return new Object[][] {
         {evts(new BeginStartTagEvent(0, ElementName.DIV)), ""},
         {evts(new EndStartTagEvent(0, EndStartTagKind.ELEMENT)), ""},
@@ -59,7 +53,6 @@ public class TestableFormatterTest {
         {evts(new EmitBooleanAttributeEvent(0, AttributeName.AUTOFOCUS)), ""},
         {evts(new EmitDoctypeEvent(0)), ""},
         {evts(new EmitEndTagEvent(0, ElementName.DIV)), ""},
-        {evts(new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action)), ""},
         {evts(new EmitRawEvent(0, "<br/>")), ""},
         {evts(new EmitTextEvent(0, "<xml></xml>&copy;")), ""},
         {evts(new EmitTextEvent(0, "a\nb")), ""},
@@ -68,7 +61,6 @@ public class TestableFormatterTest {
                 new BeginStartTagEvent(0, ElementName.DIV),
                 new EmitAttributeEvent(0, AttributeName.ID, "foo"),
                 new EmitBooleanAttributeEvent(0, AttributeName.AUTOFOCUS),
-                new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action),
                 new EndStartTagEvent(0, EndStartTagKind.ELEMENT),
                 new EmitTextEvent(0, "Hello"),
                 new EmitEndTagEvent(0, ElementName.DIV),
@@ -79,8 +71,7 @@ public class TestableFormatterTest {
         {
             evts(
                 new EmitAttributeEvent(0, AttributeName.ID, "foo"),
-                new EmitBooleanAttributeEvent(0, AttributeName.AUTOFOCUS),
-                new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action)
+                new EmitBooleanAttributeEvent(0, AttributeName.AUTOFOCUS)
             ),
             ""
         },

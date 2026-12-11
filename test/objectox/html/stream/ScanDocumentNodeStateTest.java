@@ -145,10 +145,6 @@ public class ScanDocumentNodeStateTest {
 
         {HtmlBytes.xBOOLEAN8, 1},
 
-        {HtmlBytes.xJSACTION88, 2},
-        {HtmlBytes.xJSACTION816, 3},
-        {HtmlBytes.xJSACTION824, 4},
-
         {HtmlBytes.xTEXT8, 1},
         {HtmlBytes.xTEXT16, 2},
         {HtmlBytes.xTEXT24, 3},
@@ -224,10 +220,6 @@ public class ScanDocumentNodeStateTest {
         {HtmlBytes.ATTRIBUTE824},
 
         {HtmlBytes.BOOLEAN8},
-
-        {HtmlBytes.JSACTION88},
-        {HtmlBytes.JSACTION816},
-        {HtmlBytes.JSACTION824},
 
         {HtmlBytes.VALUES8},
         {HtmlBytes.VALUES16},

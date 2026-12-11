@@ -63,10 +63,6 @@ final class ValueRecorder {
       case HtmlBytes.ATTRIBUTE824 -> HtmlBytes.xATTRIBUTE824;
       case HtmlBytes.BOOLEAN8 -> HtmlBytes.xBOOLEAN8;
 
-      case HtmlBytes.JSACTION88 -> HtmlBytes.xJSACTION88;
-      case HtmlBytes.JSACTION816 -> HtmlBytes.xJSACTION816;
-      case HtmlBytes.JSACTION824 -> HtmlBytes.xJSACTION824;
-
       case HtmlBytes.TEXT8 -> HtmlBytes.xTEXT8;
       case HtmlBytes.TEXT16 -> HtmlBytes.xTEXT16;
       case HtmlBytes.TEXT24 -> HtmlBytes.xTEXT24;
@@ -101,10 +97,6 @@ final class ValueRecorder {
       case HtmlBytes.xATTRIBUTE816 -> HtmlBytes.xATTRIBUTE816;
       case HtmlBytes.xATTRIBUTE824 -> HtmlBytes.xATTRIBUTE824;
       case HtmlBytes.xBOOLEAN8 -> HtmlBytes.xBOOLEAN8;
-
-      case HtmlBytes.xJSACTION88 -> HtmlBytes.xJSACTION88;
-      case HtmlBytes.xJSACTION816 -> HtmlBytes.xJSACTION816;
-      case HtmlBytes.xJSACTION824 -> HtmlBytes.xJSACTION824;
 
       case HtmlBytes.xTEXT8 -> HtmlBytes.xTEXT8;
       case HtmlBytes.xTEXT16 -> HtmlBytes.xTEXT16;

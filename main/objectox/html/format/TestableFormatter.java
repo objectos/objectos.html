@@ -23,7 +23,6 @@ import objectos.html.stream.EmitBooleanAttribute;
 import objectos.html.stream.EmitDoctype;
 import objectos.html.stream.EmitEndTag;
 import objectos.html.stream.EmitRaw;
-import objectos.html.stream.EmitScriptActionAttribute;
 import objectos.html.stream.EmitTestable;
 import objectos.html.stream.EmitTestableCell;
 import objectos.html.stream.EmitTestableHeading;
@@ -70,9 +69,6 @@ public final class TestableFormatter extends BaseFormatter {
 
   @Override
   final void emitEndTag(EmitEndTag endTag, Output out) {}
-
-  @Override
-  final void emitScriptActionAttribute(EmitScriptActionAttribute attr, Output out) {}
 
   @Override
   final void emitRaw(EmitRaw raw, Output out) {}

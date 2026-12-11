@@ -19,9 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.util.function.Consumer;
 import objectos.html.Markup;
-import objectos.html.ScriptAction;
 import objectos.html.markup.Fragment0;
-import objectox.html.TestScriptAction;
 import objectox.html.HtmlImpl;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
@@ -54,22 +52,6 @@ public class RecorderTest {
     );
   }
 
-  @Test(description = "attribute(AttributeName, ScriptAction) delegation")
-  public void testCase03() {
-    final ScriptAction action;
-    action = TestScriptAction.noop();
-
-    test(
-        subject -> subject.attribute(AttributeName.ONCLICK, action),
-
-        opts -> {
-          opts.addByte(HtmlBytes.JSACTION88);
-          opts.addInt8(AttributeName.ONCLICK.index());
-          opts.addInt8(opts.addObject(action));
-        }
-    );
-  }
-
   @Test(description = "attribute(String, String) delegation")
   public void testCase04() {
     final String value;
@@ -82,22 +64,6 @@ public class RecorderTest {
           opts.addByte(HtmlBytes.ATTRIBUTE88);
           opts.addInt8(AttributeName.CLASS.index());
           opts.addInt8(opts.addObject(value));
-        }
-    );
-  }
-
-  @Test(description = "attribute(String, ScriptAction) delegation")
-  public void testCase05() {
-    final ScriptAction action;
-    action = TestScriptAction.noop();
-
-    test(
-        subject -> subject.attribute("onclick", action),
-
-        opts -> {
-          opts.addByte(HtmlBytes.JSACTION88);
-          opts.addInt8(AttributeName.ONCLICK.index());
-          opts.addInt8(opts.addObject(action));
         }
     );
   }

@@ -266,16 +266,10 @@ public class FragmentChildRecorderTest {
         {bytes(HtmlBytes.xRAW24, 0x7F, 0x7F, 0x7F), "unconsumed raw text (3-byte value index)"},
         {bytes(HtmlBytes.ATTRIBUTE88, 2, 0), "attribute (1-byte name and value indexes)"},
         {bytes(HtmlBytes.xATTRIBUTE88, 2, 0), "consumed attribute (1-byte name and value indexes)"},
-        {bytes(HtmlBytes.JSACTION88, 2, 0), "JS action attribute (1-byte name and value indexes)"},
-        {bytes(HtmlBytes.xJSACTION88, 2, 0), "consumed JS action attribute (1-byte name and value indexes)"},
         {bytes(HtmlBytes.ATTRIBUTE816, 2, 0, 0), "attribute (1-byte name, 2-byte value indexes)"},
         {bytes(HtmlBytes.xATTRIBUTE816, 2, 0, 0), "consumed attribute (1-byte name, 2-byte value indexes)"},
-        {bytes(HtmlBytes.JSACTION816, 2, 0, 0), "JS action attribute (1-byte name, 2-byte value indexes)"},
-        {bytes(HtmlBytes.xJSACTION816, 2, 0, 0), "consumed JS action attribute (1-byte name, 2-byte value indexes)"},
         {bytes(HtmlBytes.ATTRIBUTE824, 2, 0, 0, 0), "attribute (1-byte name, 3-byte value indexes)"},
         {bytes(HtmlBytes.xATTRIBUTE824, 2, 0, 0, 0), "consumed attribute (1-byte name, 3-byte value indexes)"},
-        {bytes(HtmlBytes.JSACTION824, 2, 0, 0, 0), "JS action attribute (1-byte name, 3-byte value indexes)"},
-        {bytes(HtmlBytes.xJSACTION824, 2, 0, 0, 0), "consumed JS action attribute (1-byte name, 3-byte value indexes)"},
         {bytes(HtmlBytes.BOOLEAN8, 2), "boolean attribute (1-byte value index)"},
         {bytes(HtmlBytes.xBOOLEAN8, 2), "consumed boolean attribute (1-byte value index)"}
     };

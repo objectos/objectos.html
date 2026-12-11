@@ -20,7 +20,6 @@ import static org.testng.Assert.assertEquals;
 import objectos.html.ClassName;
 import objectos.html.HtmlY;
 import objectos.html.Markup;
-import objectos.html.ScriptAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.markup.HtmlBytes;
@@ -91,30 +90,30 @@ public class MarkupImplTest {
   }
 
   @Test(description = """
-  js action attr:
+  event attr:
   - count: 1
   - markup
   - name (8 bit)
   - reg elem
   """)
-  public void scriptActionAttribute01() {
+  public void eventAttribute01() {
     final MarkupImpl subject;
     subject = MarkupImpl.create();
 
-    final ScriptAction action;
-    action = TestScriptAction.noop();
+    final String value;
+    value = "way.on(event,[\"NO\"])";
 
     subject.div(
-        subject.onclick(action)
+        subject.onclick(value)
     );
 
     assertEquals(
         subject.unwrap(),
 
         HtmlSinkY.create(opts -> {
-          opts.addByte(HtmlBytes.xJSACTION88);
+          opts.addByte(HtmlBytes.xATTRIBUTE88);
           opts.addInt8(AttributeName.ONCLICK.index());
-          opts.addInt8(opts.addObject(action));
+          opts.addInt8(opts.addObject(value));
           opts.addByte(HtmlBytes.ELEMSTR8);
           opts.addInt8(ElementName.DIV.index());
           opts.addByte(HtmlBytes.VALUES8);
@@ -125,30 +124,30 @@ public class MarkupImplTest {
   }
 
   @Test(description = """
-  js action attr:
+  event attr:
   - count: 1
   - markup
   - name (8 bit)
   - void elem
   """)
-  public void scriptActionAttribute02() {
+  public void eventAttribute02() {
     final MarkupImpl subject;
     subject = MarkupImpl.create();
 
-    final ScriptAction action;
-    action = TestScriptAction.noop();
+    final String value;
+    value = "way.on(event,[\"NO\"])";
 
     subject.input(
-        subject.onclick(action)
+        subject.onclick(value)
     );
 
     assertEquals(
         subject.compile(),
 
         HtmlY.create(opts -> {
-          opts.addByte(HtmlBytes.xJSACTION88);
+          opts.addByte(HtmlBytes.xATTRIBUTE88);
           opts.addInt8(AttributeName.ONCLICK.index());
-          opts.addInt8(opts.addObject(action));
+          opts.addInt8(opts.addObject(value));
           opts.addByte(HtmlBytes.ELEMVOID8);
           opts.addInt8(ElementName.INPUT.index());
           opts.addByte(HtmlBytes.VALUES8);

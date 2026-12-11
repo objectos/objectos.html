@@ -17,10 +17,8 @@ package objectox.html.format;
 
 import static org.testng.Assert.assertEquals;
 
-import objectos.html.ScriptAction;
 import objectos.html.stream.EndStartTagKind;
 import objectos.html.stream.Event;
-import objectox.html.TestScriptAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.stream.BeginStartTagEvent;
@@ -30,7 +28,6 @@ import objectox.html.stream.EmitBooleanAttributeEvent;
 import objectox.html.stream.EmitDoctypeEvent;
 import objectox.html.stream.EmitEndTagEvent;
 import objectox.html.stream.EmitRawEvent;
-import objectox.html.stream.EmitScriptActionAttributeEvent;
 import objectox.html.stream.EmitTestableCellEvent;
 import objectox.html.stream.EmitTestableHeadingEvent;
 import objectox.html.stream.EmitTextEvent;
@@ -43,9 +40,6 @@ public class StandardFormatterTest {
 
   @DataProvider
   public Object[][] formatToProvider() {
-    final ScriptAction action;
-    action = TestScriptAction.noop();
-
     return new Object[][] {
         {
             evts(new BeginStartTagEvent(0, ElementName.DIV)),
@@ -98,9 +92,9 @@ public class StandardFormatterTest {
             """
         },
         {
-            evts(new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action)),
+            evts(new EmitAttributeEvent(0, AttributeName.ONCLICK, "way.on(event,[\"NO\"])")),
             """
-             onclick='way.on(event,["NO"])'\
+             onclick="way.on(event,[&quot;NO&quot;])"\
             """
         },
         {
@@ -147,24 +141,24 @@ public class StandardFormatterTest {
                 new BeginStartTagEvent(0, ElementName.DIV),
                 new EmitAttributeEvent(0, AttributeName.ID, "foo"),
                 new EmitBooleanAttributeEvent(0, AttributeName.AUTOFOCUS),
-                new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action),
+                new EmitAttributeEvent(0, AttributeName.ONCLICK, "way.on(event,[\"NO\"])"),
                 new EndStartTagEvent(0, EndStartTagKind.ELEMENT),
                 new EmitTextEvent(0, "Hello"),
                 new EmitEndTagEvent(0, ElementName.DIV),
                 new EndDocumentEvent(false)
             ),
             """
-            <div id="foo" autofocus onclick='way.on(event,["NO"])'>Hello</div>
+            <div id="foo" autofocus onclick="way.on(event,[&quot;NO&quot;])">Hello</div>
             """
         },
         {
             evts(
                 new EmitAttributeEvent(0, AttributeName.ID, "foo"),
                 new EmitBooleanAttributeEvent(0, AttributeName.AUTOFOCUS),
-                new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action)
+                new EmitAttributeEvent(0, AttributeName.ONCLICK, "way.on(event,[\"NO\"])")
             ),
             """
-             id="foo" autofocus onclick='way.on(event,["NO"])'\
+             id="foo" autofocus onclick="way.on(event,[&quot;NO&quot;])"\
             """
         },
         {

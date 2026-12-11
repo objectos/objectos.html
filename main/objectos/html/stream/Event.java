@@ -26,7 +26,6 @@ public sealed interface Event
     EmitDoctype,
     EmitEndTag,
     EmitRaw,
-    EmitScriptActionAttribute,
     EmitTestable,
     EmitText {
 

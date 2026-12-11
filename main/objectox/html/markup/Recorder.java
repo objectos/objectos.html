@@ -15,7 +15,6 @@
  */
 package objectox.html.markup;
 
-import objectos.html.ScriptAction;
 import objectos.html.TestableNodes;
 import objectos.html.markup.AttributeMarkup;
 import objectos.html.markup.BooleanAttribute;
@@ -150,16 +149,8 @@ public final class Recorder {
     );
   }
 
-  public final AttributePointer attribute(AttributeName name, ScriptAction value) {
-    return attributeRecorder.record(name, value);
-  }
-
   public final AttributePointer attribute(AttributeName name, String value) {
     return attributeRecorder.record(name, value);
-  }
-
-  public final AttributePointer attribute(String name, ScriptAction action) {
-    return attributeRecorder.record(name, action);
   }
 
   public final AttributePointer attribute(String name, String value) {

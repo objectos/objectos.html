@@ -69,43 +69,37 @@ final class FragmentAttributeRecorder {
         yield 0;
       }
 
-      case HtmlBytes.ATTRIBUTE88,
-           HtmlBytes.JSACTION88 -> {
+      case HtmlBytes.ATTRIBUTE88 -> {
         cursor.value += 1 + 1;
 
         yield valueRecorder.record(size, value);
       }
 
-      case HtmlBytes.ATTRIBUTE816,
-           HtmlBytes.JSACTION816 -> {
+      case HtmlBytes.ATTRIBUTE816 -> {
         cursor.value += 1 + 2;
 
         yield valueRecorder.record(size, value);
       }
 
-      case HtmlBytes.ATTRIBUTE824,
-           HtmlBytes.JSACTION824 -> {
+      case HtmlBytes.ATTRIBUTE824 -> {
         cursor.value += 1 + 3;
 
         yield valueRecorder.record(size, value);
       }
 
-      case HtmlBytes.xATTRIBUTE88,
-           HtmlBytes.xJSACTION88 -> {
+      case HtmlBytes.xATTRIBUTE88 -> {
         cursor.value += 1 + 1;
 
         yield 0;
       }
 
-      case HtmlBytes.xATTRIBUTE816,
-           HtmlBytes.xJSACTION816 -> {
+      case HtmlBytes.xATTRIBUTE816 -> {
         cursor.value += 1 + 2;
 
         yield 0;
       }
 
-      case HtmlBytes.xATTRIBUTE824,
-           HtmlBytes.xJSACTION824 -> {
+      case HtmlBytes.xATTRIBUTE824 -> {
         cursor.value += 1 + 3;
 
         yield 0;

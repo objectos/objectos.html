@@ -18,8 +18,6 @@ package objectox.html.markup;
 import static org.testng.Assert.assertEquals;
 
 import objectos.html.ClassName;
-import objectos.html.ScriptAction;
-import objectox.html.TestScriptAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.attr.AttributeObject;
 import org.testng.annotations.Test;
@@ -118,102 +116,6 @@ public class AttributeRecorderTest {
           opts.addByte(HtmlBytes.ATTRIBUTE824);
           opts.addInt8(name.index());
           opts.addInt24(opts.addObject("foo"));
-        })
-    );
-  }
-
-  @Test(description = "JSACTION88")
-  public void jsaction88() {
-    final HtmlSink sink;
-    sink = new HtmlSink();
-
-    final AttributeRecorder subject;
-    subject = new AttributeRecorder(sink);
-
-    final AttributeName name;
-    name = AttributeName.ID;
-
-    final ScriptAction value;
-    value = TestScriptAction.submit();
-
-    final AttributePointer res;
-    res = subject.record(name, value);
-
-    assertEquals(res.value(), 0);
-
-    assertEquals(
-        sink,
-
-        HtmlSinkY.create(opts -> {
-          opts.addByte(HtmlBytes.JSACTION88);
-          opts.addInt8(name.index());
-          opts.addInt8(opts.addObject(value));
-        })
-    );
-  }
-
-  @Test(description = "JSACTION816")
-  public void jsaction816() {
-    final HtmlSink sink;
-    sink = HtmlSinkY.create(opts -> {
-      opts.objectsIndex(HtmlSink.FIRST_INT16);
-    });
-
-    final AttributeRecorder subject;
-    subject = new AttributeRecorder(sink);
-
-    final AttributeName name;
-    name = AttributeName.ID;
-
-    final ScriptAction value;
-    value = TestScriptAction.submit();
-
-    final AttributePointer res;
-    res = subject.record(name, value);
-
-    assertEquals(res.value(), 0);
-
-    assertEquals(
-        sink,
-
-        HtmlSinkY.create(opts -> {
-          opts.objectsIndex(HtmlSink.FIRST_INT16);
-          opts.addByte(HtmlBytes.JSACTION816);
-          opts.addInt8(name.index());
-          opts.addInt16(opts.addObject(value));
-        })
-    );
-  }
-
-  @Test(description = "JSACTION824")
-  public void jsaction824() {
-    final HtmlSink sink;
-    sink = HtmlSinkY.create(opts -> {
-      opts.objectsIndex(HtmlSink.FIRST_INT24);
-    });
-
-    final AttributeRecorder subject;
-    subject = new AttributeRecorder(sink);
-
-    final AttributeName name;
-    name = AttributeName.ID;
-
-    final ScriptAction value;
-    value = TestScriptAction.submit();
-
-    final AttributePointer res;
-    res = subject.record(name, value);
-
-    assertEquals(res.value(), 0);
-
-    assertEquals(
-        sink,
-
-        HtmlSinkY.create(opts -> {
-          opts.objectsIndex(HtmlSink.FIRST_INT24);
-          opts.addByte(HtmlBytes.JSACTION824);
-          opts.addInt8(name.index());
-          opts.addInt24(opts.addObject(value));
         })
     );
   }

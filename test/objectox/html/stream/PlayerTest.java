@@ -17,9 +17,7 @@ package objectox.html.stream;
 
 import static org.testng.Assert.assertEquals;
 
-import objectos.html.ScriptAction;
 import objectos.html.stream.EndStartTagKind;
-import objectox.html.TestScriptAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.markup.HtmlBytes;
@@ -123,21 +121,21 @@ public class PlayerTest {
   }
 
   @Test(description = """
-  js action attr:
+  event attr:
   - count: 1
   - markup
   - name (8 bit)
   - reg elem
   """)
-  public void scriptActionAttribute01() {
-    final ScriptAction action;
-    action = TestScriptAction.noop();
+  public void eventAttribute01() {
+    final String value;
+    value = "way.on(event,[\"NO\"])";
 
     final Player subject;
     subject = PlayerY.create(opts -> {
-      opts.addByte(HtmlBytes.xJSACTION88);
+      opts.addByte(HtmlBytes.xATTRIBUTE88);
       opts.addInt8(AttributeName.ONCLICK.index());
-      opts.addInt8(opts.addObject(action));
+      opts.addInt8(opts.addObject(value));
       opts.addByte(HtmlBytes.ELEMSTR8);
       opts.addInt8(ElementName.DIV.index());
       opts.addByte(HtmlBytes.VALUES8);
@@ -148,7 +146,7 @@ public class PlayerTest {
     assertEquals(subject.hasNext(), true);
     assertEquals(subject.next(), new BeginStartTagEvent(0, ElementName.DIV));
     assertEquals(subject.hasNext(), true);
-    assertEquals(subject.next(), new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action));
+    assertEquals(subject.next(), new EmitAttributeEvent(0, AttributeName.ONCLICK, value));
     assertEquals(subject.hasNext(), true);
     assertEquals(subject.next(), new EndStartTagEvent(0, EndStartTagKind.EMPTY_ELEMENT));
     assertEquals(subject.hasNext(), true);

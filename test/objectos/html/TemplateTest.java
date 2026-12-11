@@ -22,7 +22,6 @@ import java.io.Reader;
 import java.io.StringWriter;
 import objectos.html.format.Formatter;
 import objectos.html.markup.ElementMarkup;
-import objectox.html.TestScriptAction;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -113,7 +112,7 @@ public class TemplateTest {
         },
         {
             """
-            js action attr:
+            event attr:
             - count: 1
             - markup
             - name (8 bit)
@@ -123,12 +122,12 @@ public class TemplateTest {
             new Template() {
               @Override
               protected final void render() {
-                div(onclick(TestScriptAction.noop()));
+                div(onclick("way.on(event,[\"NO\"])"));
               }
             },
 
             """
-            <div onclick='way.on(event,["NO"])'></div>
+            <div onclick="way.on(event,[&quot;NO&quot;])"></div>
             """
         },
         {

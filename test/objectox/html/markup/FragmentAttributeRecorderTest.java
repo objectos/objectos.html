@@ -32,8 +32,6 @@ public class FragmentAttributeRecorderTest {
         {HtmlBytes.ATTRIBUTE88, HtmlBytes.xATTRIBUTE88, 2, "ATTRIBUTE88"},
         {HtmlBytes.ATTRIBUTE816, HtmlBytes.xATTRIBUTE816, 3, "ATTRIBUTE816"},
         {HtmlBytes.ATTRIBUTE824, HtmlBytes.xATTRIBUTE824, 4, "ATTRIBUTE824"},
-        {HtmlBytes.JSACTION816, HtmlBytes.xJSACTION816, 3, "JSACTION816"},
-        {HtmlBytes.JSACTION824, HtmlBytes.xJSACTION824, 4, "JSACTION824"},
         {HtmlBytes.BOOLEAN8, HtmlBytes.xBOOLEAN8, 1, "BOOLEAN8"}
     };
   }
@@ -254,35 +252,6 @@ public class FragmentAttributeRecorderTest {
     );
   }
 
-  @Test(description = "JSACTION88 (ValueRecorder delegation)")
-  public void testCase06() {
-    test(
-        opts -> {
-          opts.addInt24(HtmlSink.MAX_INT24);
-          opts.addByte(HtmlBytes.FRAGSTR);
-          opts.addInt24(0);
-          opts.addByte(HtmlBytes.JSACTION88);
-          opts.addInt8(AttributeName.ID.index());
-          opts.addInt8(opts.addObject("foo"));
-          opts.addByte(HtmlBytes.FRAGEND);
-        },
-
-        IntSize.BIT8, 3,
-        1,
-
-        opts -> {
-          opts.addInt24(HtmlSink.MAX_INT24);
-          opts.addByte(HtmlBytes.FRAGSTR);
-          opts.addInt24(0);
-          opts.addByte(HtmlBytes.xJSACTION88);
-          opts.addInt8(AttributeName.ID.index());
-          opts.addInt8(opts.addObject("foo"));
-          opts.addByte(HtmlBytes.FRAGEND);
-          opts.addInt8(7);
-        }
-    );
-  }
-
   @Test(description = "nested fragment (unconsumed)")
   public void testCase07() {
     test(
@@ -295,7 +264,7 @@ public class FragmentAttributeRecorderTest {
           opts.addInt8(0);
           opts.addByte(HtmlBytes.FRAGSTR);
           opts.addInt24(18);
-          opts.addByte(HtmlBytes.JSACTION88);
+          opts.addByte(HtmlBytes.ATTRIBUTE88);
           opts.addInt8(3);
           opts.addInt8(0);
           opts.addByte(HtmlBytes.FRAGEND);
@@ -317,7 +286,7 @@ public class FragmentAttributeRecorderTest {
           opts.addInt8(0);
           opts.addByte(HtmlBytes.FRAGSTR);
           opts.addInt24(18);
-          opts.addByte(HtmlBytes.xJSACTION88);
+          opts.addByte(HtmlBytes.xATTRIBUTE88);
           opts.addInt8(3);
           opts.addInt8(0);
           opts.addByte(HtmlBytes.FRAGEND);

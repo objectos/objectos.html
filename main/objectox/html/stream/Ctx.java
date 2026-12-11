@@ -18,7 +18,6 @@ package objectox.html.stream;
 import java.util.Arrays;
 import java.util.HexFormat;
 import java.util.Objects;
-import objectos.html.ScriptAction;
 import objectos.html.stream.Event;
 import objectox.html.IntSize;
 import objectox.html.MoreArrays;
@@ -174,10 +173,6 @@ class Ctx {
 
       case HtmlBytes.xBOOLEAN8 -> new EmitBooleanAttributeState(this, IntSize.BIT8);
 
-      case HtmlBytes.xJSACTION88 -> new EmitScriptActionAttributeState(this, IntSize.BIT8, IntSize.BIT8);
-      case HtmlBytes.xJSACTION816 -> new EmitScriptActionAttributeState(this, IntSize.BIT8, IntSize.BIT16);
-      case HtmlBytes.xJSACTION824 -> new EmitScriptActionAttributeState(this, IntSize.BIT8, IntSize.BIT24);
-
       case HtmlBytes.xFRAGSTR -> new SkipFragmentState(this);
 
       case HtmlBytes.xTEXT8 -> new EmitTextState(this, ScanLevel.NESTED, IntSize.BIT8);
@@ -225,13 +220,6 @@ class Ctx {
 
       default -> throw State.malformed();
     };
-  }
-
-  public final ScriptAction objScriptAction(int index) {
-    final Object o;
-    o = objects[index];
-
-    return (ScriptAction) o;
   }
 
   public final String objString(int index) {

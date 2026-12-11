@@ -1348,26 +1348,12 @@ public sealed interface Markup permits MarkupImpl {
   /// @return an object representing the encoded attribute
   AttributeMarkup onclick(String value);
 
-  /// Encodes the `onclick` attribute with the specified action.
-  ///
-  /// @param value the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  AttributeMarkup onclick(ScriptAction value);
-
   /// Encodes the `onload` attribute with the specified value.
   ///
   /// @param value the attribute value
   ///
   /// @return an object representing the encoded attribute
   AttributeMarkup onload(String value);
-
-  /// Encodes the `onload` attribute with the specified action.
-  ///
-  /// @param value the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  AttributeMarkup onload(ScriptAction value);
 
   /// Encodes the `onpopstate` attribute with the specified value.
   ///
@@ -1376,26 +1362,12 @@ public sealed interface Markup permits MarkupImpl {
   /// @return an object representing the encoded attribute
   AttributeMarkup onpopstate(String value);
 
-  /// Encodes the `onpopstate` attribute with the specified action.
-  ///
-  /// @param value the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  AttributeMarkup onpopstate(ScriptAction value);
-
   /// Encodes the `onsubmit` attribute with the specified value.
   ///
   /// @param value the attribute value
   ///
   /// @return an object representing the encoded attribute
   AttributeMarkup onsubmit(String value);
-
-  /// Encodes the `onsubmit` attribute with the specified action.
-  ///
-  /// @param value the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  AttributeMarkup onsubmit(ScriptAction value);
 
   /// Encodes the `opacity` attribute with the specified value.
   ///

@@ -323,10 +323,6 @@ public class ScanElementNodeStateTest {
 
         {HtmlBytes.xBOOLEAN8},
 
-        {HtmlBytes.xJSACTION88},
-        {HtmlBytes.xJSACTION816},
-        {HtmlBytes.xJSACTION824},
-
         {HtmlBytes.xFRAGSTR}
     };
   }

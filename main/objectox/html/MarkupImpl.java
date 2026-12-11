@@ -17,7 +17,6 @@ package objectox.html;
 
 import objectos.html.Html;
 import objectos.html.Markup;
-import objectos.html.ScriptAction;
 import objectos.html.TestableNodes;
 import objectos.html.markup.AttributeMarkup;
 import objectos.html.markup.ElementMarkup;
@@ -67,16 +66,6 @@ public final class MarkupImpl implements Markup {
   @Override
   public final AttributeMarkup attr(String name) {
     return recorder.booleanAttribute(name);
-  }
-
-  /// Encodes an attribute with the specified name and action.
-  ///
-  /// @param name the attribute name
-  /// @param action the script action
-  ///
-  /// @return an object representing the encoded attribute
-  public final AttributeMarkup attr(String name, ScriptAction action) {
-    return recorder.attribute(name, action);
   }
 
   /// Encodes an attribute with the specified name and value.
@@ -1835,16 +1824,6 @@ public final class MarkupImpl implements Markup {
     return recorder.attribute(AttributeName.ONCLICK, value);
   }
 
-  /// Encodes the `onclick` attribute with the specified action.
-  ///
-  /// @param action the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  @Override
-  public final AttributeMarkup onclick(ScriptAction action) {
-    return recorder.attribute(AttributeName.ONCLICK, action);
-  }
-
   /// Encodes the `onload` attribute with the specified value.
   ///
   /// @param value the attribute value
@@ -1853,16 +1832,6 @@ public final class MarkupImpl implements Markup {
   @Override
   public final AttributeMarkup onload(String value) {
     return recorder.attribute(AttributeName.ONLOAD, value);
-  }
-
-  /// Encodes the `onload` attribute with the specified action.
-  ///
-  /// @param action the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  @Override
-  public final AttributeMarkup onload(ScriptAction action) {
-    return recorder.attribute(AttributeName.ONLOAD, action);
   }
 
   /// Encodes the `onpopstate` attribute with the specified value.
@@ -1875,16 +1844,6 @@ public final class MarkupImpl implements Markup {
     return recorder.attribute(AttributeName.ONPOPSTATE, value);
   }
 
-  /// Encodes the `onpopstate` attribute with the specified action.
-  ///
-  /// @param action the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  @Override
-  public final AttributeMarkup onpopstate(ScriptAction action) {
-    return recorder.attribute(AttributeName.ONPOPSTATE, action);
-  }
-
   /// Encodes the `onsubmit` attribute with the specified value.
   ///
   /// @param value the attribute value
@@ -1893,16 +1852,6 @@ public final class MarkupImpl implements Markup {
   @Override
   public final AttributeMarkup onsubmit(String value) {
     return recorder.attribute(AttributeName.ONSUBMIT, value);
-  }
-
-  /// Encodes the `onsubmit` attribute with the specified action.
-  ///
-  /// @param action the action to be executed
-  ///
-  /// @return an object representing the encoded attribute
-  @Override
-  public final AttributeMarkup onsubmit(ScriptAction action) {
-    return recorder.attribute(AttributeName.ONSUBMIT, action);
   }
 
   /// Encodes the `opacity` attribute with the specified value.

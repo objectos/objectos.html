@@ -19,9 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.util.function.Consumer;
 import objectos.html.ClassName;
-import objectos.html.ScriptAction;
 import objectos.html.markup.VoidElementValue;
-import objectox.html.TestScriptAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import org.testng.annotations.Test;
@@ -124,18 +122,18 @@ public class VoidElementRecorderTest {
   }
 
   @Test(description = """
-  Attribute jsaction (savepoint rollback + pre-record)
+  Attribute (savepoint rollback + pre-record)
   """)
   public void testCase04() {
-    final ScriptAction action;
-    action = TestScriptAction.noop();
+    final String value;
+    value = "way.on(event,[\"NO\"])";
 
     test(
         opts -> {
           opts.addInt24(HtmlSink.MAX_INT24);
-          opts.addByte(HtmlBytes.JSACTION88);
+          opts.addByte(HtmlBytes.ATTRIBUTE88);
           opts.addInt8(AttributeName.ONCLICK.index());
-          opts.addInt8(opts.addObject(action));
+          opts.addInt8(opts.addObject(value));
         },
 
         ElementName.INPUT, v(new AttributePointer(3)),
@@ -143,9 +141,9 @@ public class VoidElementRecorderTest {
 
         opts -> {
           opts.addInt24(HtmlSink.MAX_INT24);
-          opts.addByte(HtmlBytes.xJSACTION88);
+          opts.addByte(HtmlBytes.xATTRIBUTE88);
           opts.addInt8(AttributeName.ONCLICK.index());
-          opts.addInt8(opts.addObject(action));
+          opts.addInt8(opts.addObject(value));
           opts.addByte(HtmlBytes.ELEMVOID8);
           opts.addInt8(ElementName.INPUT.index());
           opts.addByte(HtmlBytes.VALUES8);

@@ -22,7 +22,6 @@ import objectos.html.stream.EmitBooleanAttribute;
 import objectos.html.stream.EmitDoctype;
 import objectos.html.stream.EmitEndTag;
 import objectos.html.stream.EmitRaw;
-import objectos.html.stream.EmitScriptActionAttribute;
 import objectos.html.stream.EmitTestable;
 import objectos.html.stream.EmitText;
 import objectos.html.stream.EndDocument;
@@ -53,8 +52,6 @@ public sealed abstract class BaseFormatter
 
       case EmitBooleanAttribute attr -> emitBooleanAttribute(attr, out);
 
-      case EmitScriptActionAttribute attr -> emitScriptActionAttribute(attr, out);
-
       case EmitDoctype doctype -> emitDoctype(doctype, out);
 
       case EmitEndTag endTag -> emitEndTag(endTag, out);
@@ -76,8 +73,6 @@ public sealed abstract class BaseFormatter
   abstract void emitDoctype(EmitDoctype event, Output out);
 
   abstract void emitEndTag(EmitEndTag endTag, Output out);
-
-  abstract void emitScriptActionAttribute(EmitScriptActionAttribute attr, Output out);
 
   abstract void emitRaw(EmitRaw raw, Output out);
 

@@ -323,27 +323,21 @@ final class FragmentChildRecorder {
       }
 
       case HtmlBytes.ATTRIBUTE88,
-           HtmlBytes.xATTRIBUTE88,
-           HtmlBytes.JSACTION88,
-           HtmlBytes.xJSACTION88 -> {
+           HtmlBytes.xATTRIBUTE88 -> {
         cursor.value += 1 + 1;
 
         yield 0;
       }
 
       case HtmlBytes.ATTRIBUTE816,
-           HtmlBytes.xATTRIBUTE816,
-           HtmlBytes.JSACTION816,
-           HtmlBytes.xJSACTION816 -> {
+           HtmlBytes.xATTRIBUTE816 -> {
         cursor.value += 1 + 2;
 
         yield 0;
       }
 
       case HtmlBytes.ATTRIBUTE824,
-           HtmlBytes.xATTRIBUTE824,
-           HtmlBytes.JSACTION824,
-           HtmlBytes.xJSACTION824 -> {
+           HtmlBytes.xATTRIBUTE824 -> {
         cursor.value += 1 + 3;
 
         yield 0;

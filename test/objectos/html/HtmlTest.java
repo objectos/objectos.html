@@ -21,7 +21,6 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.function.Consumer;
 import objectos.html.format.Formatter;
-import objectox.html.TestScriptAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.markup.HtmlBytes;
@@ -35,8 +34,8 @@ public class HtmlTest {
 
   @DataProvider
   public Object[][] toStringProvider() {
-    final ScriptAction action;
-    action = TestScriptAction.noop();
+    final String value;
+    value = "way.on(event,[\"NO\"])";
 
     return new Object[][] {
         {
@@ -81,12 +80,12 @@ public class HtmlTest {
             ""
         },
         {
-            "js action attribute, 1 count, 8bit, regular element",
+            "event attribute, 1 count, 8bit, regular element",
 
             html(opts -> {
-              opts.addByte(HtmlBytes.xJSACTION88);
+              opts.addByte(HtmlBytes.xATTRIBUTE88);
               opts.addInt8(AttributeName.ONCLICK.index());
-              opts.addInt8(opts.addObject(action));
+              opts.addInt8(opts.addObject(value));
               opts.addByte(HtmlBytes.ELEMSTR8);
               opts.addInt8(ElementName.DIV.index());
               opts.addByte(HtmlBytes.VALUES8);
@@ -95,16 +94,16 @@ public class HtmlTest {
             }),
 
             """
-            <div onclick='way.on(event,["NO"])'></div>
+            <div onclick="way.on(event,[&quot;NO&quot;])"></div>
             """
         },
         {
-            "js action attribute, 1 count, 8bit, void element",
+            "event attribute, 1 count, 8bit, void element",
 
             html(opts -> {
-              opts.addByte(HtmlBytes.xJSACTION88);
+              opts.addByte(HtmlBytes.xATTRIBUTE88);
               opts.addInt8(AttributeName.ONCLICK.index());
-              opts.addInt8(opts.addObject(action));
+              opts.addInt8(opts.addObject(value));
               opts.addByte(HtmlBytes.ELEMVOID8);
               opts.addInt8(ElementName.INPUT.index());
               opts.addByte(HtmlBytes.VALUES8);
@@ -113,7 +112,7 @@ public class HtmlTest {
             }),
 
             """
-            <input onclick='way.on(event,["NO"])'>
+            <input onclick="way.on(event,[&quot;NO&quot;])">
             """
         },
         {

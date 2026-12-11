@@ -21,7 +21,6 @@ import objectos.html.stream.EmitBooleanAttribute;
 import objectos.html.stream.EmitDoctype;
 import objectos.html.stream.EmitEndTag;
 import objectos.html.stream.EmitRaw;
-import objectos.html.stream.EmitScriptActionAttribute;
 import objectos.html.stream.EmitTestable;
 import objectos.html.stream.EmitText;
 import objectos.html.stream.EndDocument;
@@ -35,13 +34,6 @@ public final class StandardFormatter extends BaseFormatter {
     opts.add('<', "&lt;");
     opts.add('>', "&gt;");
     opts.add('"', "&quot;");
-  });
-
-  private static final CommonEscaper JS_ACTION_ESCAPER = CommonEscaper.create(opts -> {
-    opts.add('&', "&amp;");
-    opts.add('<', "&lt;");
-    opts.add('>', "&gt;");
-    opts.add('\'', "&#39;");
   });
 
   private static final CommonEscaper TEXT_ESCAPER = CommonEscaper.create(opts -> {
@@ -121,32 +113,6 @@ public final class StandardFormatter extends BaseFormatter {
     out.append(name);
 
     out.append('>');
-
-    written = true;
-  }
-
-  @Override
-  final void emitScriptActionAttribute(EmitScriptActionAttribute attr, Output out) {
-    final String name;
-    name = attr.name();
-
-    out.append(' ');
-
-    out.append(name);
-
-    out.append('=');
-
-    out.append('\'');
-
-    final String value;
-    value = attr.value();
-
-    final String escaped;
-    escaped = JS_ACTION_ESCAPER.escape(value);
-
-    out.append(escaped);
-
-    out.append('\'');
 
     written = true;
   }
