@@ -112,9 +112,3 @@ Every Java source file starts with the Apache 2.0 header; the conventional copyr
 - Use the Git identity configured in the repository.
 - Do not override `user.name` / `user.email` with `git -c` or environment variables.
 - Do not rewrite existing commits to change their author without explicit permission.
-
-## Notes
-
-- Do not try to run the build.
-- Do not try to run the tests.
-- Just generate the code.
